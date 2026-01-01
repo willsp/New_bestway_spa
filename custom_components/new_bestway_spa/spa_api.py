@@ -8,6 +8,7 @@ import secrets
 import aiohttp
 
 from .encryption import encrypt_command_payload
+from .const import LOC_HOST_MAP
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -29,7 +30,8 @@ def generate_visitor_id():
 
 
 async def authenticate(session, config):
-    api_host = config.get("api_host", "smarthub-eu.bestwaycorp.com")
+    location = config.get("location", "GB")
+    api_host = LOC_HOST_MAP[location]
     BASE_URL = "https://" + api_host
     APPID = "AhFLL54HnChhrxcl9ZUJL6QNfolTIB"
     APPSECRET = "4ECvVs13enL5AiYSmscNjvlaisklQDz7vWPCCWXcEFjhWfTmLT"
@@ -46,7 +48,7 @@ async def authenticate(session, config):
         "app_id": APPID,
         "brand": "",  # CRITICAL: Required by API (discovered via APK decompilation)
         "lan_code": "en",
-        "location": config.get("location", "GB"),
+        "location": location,
         "marketing_notification": 0,  # CRITICAL: Required by API (discovered via APK decompilation)
         "push_type": push_type,
         "timezone": "GMT",
@@ -92,7 +94,7 @@ class BestwaySpaAPI:
     APPSECRET = "4ECvVs13enL5AiYSmscNjvlaisklQDz7vWPCCWXcEFjhWfTmLT"
 
     def __init__(self, session: aiohttp.ClientSession, config: dict):
-        self.api_host = config.get("api_host", "smarthub-eu.bestwaycorp.com")
+        self.api_host = LOC_HOST_MAP[config.get("location", "GB")]
         self.BASE_URL = "https://" + self.api_host
         self.session = session
         self.token = config["token"]

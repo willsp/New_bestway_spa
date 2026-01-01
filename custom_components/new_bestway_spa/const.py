@@ -7,3 +7,8 @@ CONF_PRODUCT_ID = "product_id"
 CONF_REGISTRATION_ID = "registration_id"
 CONF_VISITOR_ID = "visitor_id"
 CONF_CLIENT_ID = "client_id"
+
+LOC_HOST_MAP = {
+    "GB": "smarthub-eu.bestwaycorp.com",
+    "US": "smarthub-us.bestwaycorp.com",
+}

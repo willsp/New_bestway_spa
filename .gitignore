@@ -4,6 +4,7 @@ __pycache__
 *.pyd
 *.log
 *.db
+*.egg-info/
 .DS_Store
 .idea/
 .vscode/

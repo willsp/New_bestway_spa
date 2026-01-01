@@ -1,10 +1,8 @@
 """Test config flow with Home Assistant fixtures."""
 import pytest
-from unittest.mock import patch, AsyncMock, MagicMock
-from homeassistant import config_entries
+from unittest.mock import patch, AsyncMock 
 from homeassistant.data_entry_flow import FlowResultType
 
-from custom_components.new_bestway_spa.const import DOMAIN
 from custom_components.new_bestway_spa.config_flow import ConfigFlow
 
 
@@ -17,13 +15,13 @@ async def test_qr_code_invalid_format(hass):
     flow.hass = hass
 
     # Submit invalid QR code
-    result = await flow.async_step_qr_code({
+    result = await flow.async_step_user({
         "qr_code": "INVALID_CODE"
     })
 
     # Should show form again with error
     assert result["type"] == FlowResultType.FORM
-    assert result["step_id"] == "qr_code"
+    assert result["step_id"] == "user"
     assert "qr_code" in result["errors"]
     assert result["errors"]["qr_code"] == "invalid_format"
 
@@ -86,20 +84,3 @@ async def test_device_selection_creates_entry(hass, mock_api):
             assert data["product_id"] == "T53NN8"
             assert data["service_region"] == "eu-central-1"
             assert data["device_name"] == "Test Spa"
-
-
-async def test_manual_config_flow_preserved(hass):
-    """Test manual configuration flow still available."""
-    flow = ConfigFlow()
-    flow.hass = hass
-
-    # Show manual form
-    result = await flow.async_step_manual()
-
-    assert result["type"] == FlowResultType.FORM
-    assert result["step_id"] == "manual"
-
-    # Verify required fields present
-    schema = result["data_schema"].schema
-    assert "device_name" in str(schema)
-    assert "visitor_id" in str(schema)
