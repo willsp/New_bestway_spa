@@ -17,6 +17,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Initialize config flow."""
         super().__init__()
         self._visitor_id = None
+        self._location = 'GB'
+        self._api_host = 'smarthub-eu.bestwaycorp.com'
         self._token = None
 
     async def async_step_user(self, user_input=None):
@@ -38,6 +40,11 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             qr_code = user_input.get("qr_code", "").strip()
             provided_visitor_id = user_input.get("visitor_id", "").strip()
+            provided_location = user_input.get("location", "").strip()
+
+            if provided_location:
+                self._location = provided_location
+                self._api_host = "smarthub-us.bestwaycorp.com" if self._location == "US" else "smarthub-eu.bestwaycorp.com"
 
             # Determine setup mode
             if provided_visitor_id:
@@ -56,7 +63,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         step_id="qr_code",
                         data_schema=vol.Schema({
                             vol.Optional("visitor_id"): str,
-                            vol.Optional("qr_code"): str
+                            vol.Optional("qr_code"): str,
+                            vol.Optional("location", default="GB"): str,
                         }),
                         errors=errors
                     )
@@ -68,7 +76,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         step_id="qr_code",
                         data_schema=vol.Schema({
                             vol.Optional("visitor_id"): str,
-                            vol.Optional("qr_code"): str
+                            vol.Optional("qr_code"): str,
+                            vol.Optional("location", default="GB"): str,
                         }),
                         errors=errors
                     )
@@ -84,7 +93,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 "client_id": client_id,
                 "registration_id": "",
                 "push_type": "fcm",
-                "location": "GB"
+                "location": self._location,
+                "api_host": self._api_host,
             }
 
             # Use Home Assistant's shared session
@@ -92,6 +102,7 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 session = async_get_clientsession(self.hass)
 
                 # Authenticate
+                _LOGGER.error("Authenticating: %s, %s, %s", self._visitor_id[:8], self._location, self._api_host)
                 self._token = await authenticate(session, config)
 
                 if not self._token:
@@ -101,7 +112,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         step_id="qr_code",
                         data_schema=vol.Schema({
                             vol.Optional("visitor_id"): str,
-                            vol.Optional("qr_code"): str
+                            vol.Optional("qr_code"): str,
+                            vol.Optional("location", default="GB"): str,
                         }),
                         errors=errors
                     )
@@ -122,7 +134,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                             step_id="qr_code",
                             data_schema=vol.Schema({
                                 vol.Optional("visitor_id"): str,
-                                vol.Optional("qr_code"): str
+                                vol.Optional("qr_code"): str,
+                                vol.Optional("location", default="GB"): str,
                             }),
                             errors=errors
                         )
@@ -138,7 +151,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     step_id="qr_code",
                     data_schema=vol.Schema({
                         vol.Optional("visitor_id"): str,
-                        vol.Optional("qr_code"): str
+                        vol.Optional("qr_code"): str,
+                        vol.Optional("location", default="GB"): str,
                     }),
                     errors=errors
                 )
@@ -153,7 +167,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             step_id="qr_code",
             data_schema=vol.Schema({
                 vol.Optional("visitor_id"): str,
-                vol.Optional("qr_code"): str
+                vol.Optional("qr_code"): str,
+                vol.Optional("location", default="GB"): str,
             })
         )
 
@@ -207,7 +222,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             "device_name": "placeholder",
             "registration_id": "",
             "push_type": "fcm",
-            "location": "GB"
+            "location": self._location,
+            "api_host": self._api_host,
         }
 
         # Handle device selection
@@ -244,8 +260,8 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         "device_name": device_name,
 
                         # Optional fields
-                        "api_host": "smarthub-eu.bestwaycorp.com",
-                        "location": "GB"
+                        "api_host": self._api_host,
+                        "location": self._location
                     }
                 )
 

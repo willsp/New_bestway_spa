@@ -20,7 +20,8 @@
         "description": "Choose setup method: Use an existing visitor_id OR scan a QR code to create a new account. Provide ONE option only.",
         "data": {
           "visitor_id": "Visitor ID (existing account, optional)",
-          "qr_code": "QR Code (new account, optional)"
+          "qr_code": "QR Code (new account, optional)",
+	  "location": "Location (GB or US, default is GB)"
         }
       },
       "manual": {
