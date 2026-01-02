@@ -2,8 +2,6 @@
 
 This Home Assistant integration allows you to control your Bestway SmartHub-enabled spa via the Bestway cloud API.
 
-The manual setup method documentation was moved to manual.md. It's very confusing for newcomers.
-
 ---
 
 ## Installation
@@ -11,7 +9,15 @@ The manual setup method documentation was moved to manual.md. It's very confusin
 1. Copy the `new_bestway_spa/` folder into `custom_components/` in your Home Assistant configuration directory.
 2. Restart Home Assistant.
 3. Go to **Settings > Devices & Services** and click **Add Integration**.
-4. Search for **Bestway Spa** and follow the configuration flow.
+4. Search for **Bestway Spa** and click **Add Entry**.
+5. Generate a share code in the Bestway Connect app on your phone.
+  * Open device in the app
+  * Hit the three dots on the top right
+  * Share the device
+  * It's a QR code, use an appropriate app to translate it into text
+6. Get the region your profile is setup in from the Bestway Connect app.
+  * Go back to the device list
+  * Tap on your photo
 
 ---
 

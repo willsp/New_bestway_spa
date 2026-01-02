@@ -3,40 +3,11 @@
   "config": {
     "step": {
       "user": {
-        "title": "Connect to Bestway Spa",
-        "description": "Enter your API credentials to connect your Bestway Smart Spa.",
-        "data": {
-          "device_name": "Device Name",
-          "token": "API Token",
-          "device_id": "Device ID",
-          "product_id": "Product ID",
-          "push_type": "Push Type (fcm or apns)",
-          "client_id": "Client ID (optional)",
-          "registration_id": "Registration ID"
-        }
-      },
-      "qr_code": {
         "title": "Setup Bestway Spa",
-        "description": "Choose setup method: Use an existing visitor_id OR scan a QR code to create a new account. Provide ONE option only.",
+        "description": "Use the share device functionality in the app to setup your spa.",
         "data": {
-          "visitor_id": "Visitor ID (existing account, optional)",
-          "qr_code": "QR Code (new account, optional)",
-	  "location": "Location (GB or US, default is GB)"
-        }
-      },
-      "manual": {
-        "title": "Manual Configuration",
-        "description": "Advanced: Enter credentials manually (requires MITM proxy capture).",
-        "data": {
-          "device_name": "Device Name",
-          "visitor_id": "Visitor ID",
-          "registration_id": "Registration ID",
-          "device_id": "Device ID (optional)",
-          "product_id": "Product ID (optional)",
-          "push_type": "Push Type",
-          "client_id": "Client ID (optional)",
-          "api_host": "API Host",
-          "location": "Location"
+          "qr_code": "QR Code (starts with RW_Share_)",
+	  "location": "Location (in your profile in the bestway app)"
         }
       },
       "select_device": {
@@ -56,7 +27,7 @@
       "binding_failed": "QR code binding failed. The code may be expired or already used. Generate a fresh QR code from your spa.",
       "device_not_found": "Device not found after binding.",
       "no_devices_found": "No devices found. Please check your spa is powered on and connected.",
-      "qr_code_required": "Either provide an existing visitor_id OR scan a QR code. One option is required."
+      "qr_code_required": "Provide the scanned value from QR code."
     },
     "abort": {
       "already_configured": "This spa is already configured.",
